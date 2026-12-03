@@ -4,17 +4,6 @@ const menu=$('#menuButton');menu?.addEventListener('click',()=>{const open=menu.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){menu.click();menu.focus();}});
 $('#backgroundMotion')?.addEventListener('click',e=>{const pause=document.body.classList.toggle('background-paused');e.currentTarget.setAttribute('aria-pressed',String(pause));e.currentTarget.textContent=pause?'Продолжить анимацию фона':'Приостановить анимацию фона';});
 function download(name,text){const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function fillLead(text,role){const form=$('#leadForm');if(!form)return;form.elements.message.value=text;if(role)form.elements.role.value=role;}
-$('#leadForm')?.addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const data=new FormData(f);download('СИЛА-ЗЕВСА-запрос.txt',`СИЛА ЗЕВСА — запрос\nИнтерес: ${data.get('role')}\nИмя / компания: ${data.get('name')}\nКонтакт: ${data.get('contact')}\nЗадача: ${data.get('message')}\nИсточник: ${location.href}\n\nЗапрос сохранён локально. Передайте его вашему менеджеру. Автоматическая отправка не выполнялась.`);$('#leadStatus').textContent='Запрос сохранён в файл. Передайте его вашему менеджеру. Данные не отправлялись на сервер.';});
-if(location.pathname.includes('/partners/'))fillLead('',location.pathname.includes('dealers')?'Дилерство':location.pathname.includes('installers')?'Монтажное партнёрство':'Сервисное партнёрство');
-if(location.pathname.includes('/solutions/business'))fillLead('','Решение для бизнеса');
-if(location.pathname==='/contacts/'){
- const requested=new URLSearchParams(location.search).get('generator');
- const messages={petrol:'Прошу подобрать бензиновый генератор. Объект, необходимая мощность и условия эксплуатации: ',diesel:'Прошу подобрать дизельный генератор. Объект, необходимая мощность и условия эксплуатации: '};
- if(messages[requested])fillLead(messages[requested]);
- const query=new URLSearchParams(location.search),dieselModel=query.get('diesel_model');
- if(requested==='diesel'&&/^SZG-D(3500|5500|6500|7500|8500|10000|11000|13000)$/.test(dieselModel||''))fillLead(`Прошу подготовить предложение на дизельный генератор ${dieselModel}${query.get('diesel_body')==='open'?' в открытом исполнении.':query.get('diesel_phase')==='3'?' в исполнении 380+220 В.':' — 220 В, 1 фаза, кожух и АВР.'} Объект, необходимая мощность и условия эксплуатации: `);
-}
 
 const filter=$('#catalogPower');filter?.addEventListener('change',()=>{let count=0;document.querySelectorAll('#hybridGrid .product-card').forEach(c=>{const p=Number(c.dataset.power),v=Number(filter.value);c.hidden=!(v===0||(v===6&&p<=6)||(v===8&&p>6&&p<10)||(v===10&&p===10));if(!c.hidden)count++;});$('#catalogCount').textContent=`Моделей: ${count}`;});
 document.querySelectorAll('[data-copy-text]').forEach(button=>button.addEventListener('click',async()=>{const status=$('#copyStatus');try{await navigator.clipboard.writeText(button.dataset.copyText);if(status)status.textContent='Номер скопирован.';}catch{if(status)status.textContent='Номер для копирования: '+button.dataset.copyText;}}));
@@ -29,7 +18,7 @@ if(galleryDialog){
 }
 const configForm=$('#configForm');
 if(configForm){
- const priceData=await fetch('/pricing.json').then(r=>{if(!r.ok)throw Error('Нет прайса');return r.json();}).catch(()=>null);
+ let priceData=null;
  const form=configForm.elements,params=new URLSearchParams(location.search);
  for(const key of ['model','body','phase','color'])if(params.has(key)&&[...form[key].options].some(o=>o.value===params.get(key)))form[key].value=params.get(key);
  for(const key of ['ats','heat'])if(params.has(key))form[key].checked=params.get(key)==='1';
@@ -48,12 +37,15 @@ if(configForm){
   if(silent){image.src=`/assets/${current.color}-${view}.png`;image.alt=`СИЛА ЗЕВСА, ${current.color==='light'?'светлое':'тёмное'} оформление, ${view}`;}
   $('#imageNote').textContent=silent?'Оригинальные изображения показывают оформление серии, а не отдельную фотографию каждой мощности.':'Открытая рама: визуализация фирменного оформления гибридной серии. Параметры определяются выбранной моделью.';
   const url=new URL(location.href);for(const [k,v]of Object.entries(current))if(['model','body','phase','ats','ip','heat','color'].includes(k))url.searchParams.set(k,typeof v==='boolean'?String(+v):v);history.replaceState(null,'',url);
-  fillLead(`${current.mark}\n${current.summary}\nРасчётная цена: ${current.price?money(current.price):'уточнить'}. Доставка на объект и монтаж отдельно.\n${url.href}`);
+  const configUrl=new URL(url.pathname,url.origin);
+  for(const k of ['model','body','phase','ats','ip','heat','color'])configUrl.searchParams.set(k,url.searchParams.get(k));
+  window.bitrixLeadContext?.set(configUrl.href);
  }
  configForm.addEventListener('submit',e=>e.preventDefault());configForm.addEventListener('change',update);
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update();}));
  $('#saveConfig').addEventListener('click',()=>download(`${current.mark.replace('/','-')}.txt`,`СИЛА ЗЕВСА\n${current.mark}\n${current.summary}\nЦена: ${money(current.price)}\n${current.priceSource}.\nМонтаж и доставка до объекта отдельно. Наличие и итоговое предложение подтверждает менеджер.\n${location.href}`));
  $('#shareConfig').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('#configStatus').textContent='Ссылка скопирована.';}catch{$('#configStatus').textContent='Скопируйте ссылку из адресной строки браузера.';}});update();
+ fetch('/pricing.json').then(r=>{if(!r.ok)throw Error('Нет прайса');return r.json();}).then(data=>{priceData=data;update();}).catch(()=>{});
 }
 const powerForm=$('#powerForm');
 if(powerForm){
@@ -64,7 +56,6 @@ if(powerForm){
  const loads=[...document.querySelectorAll('.load-row')].map(row=>({watts:Number(row.querySelector('.load-watts').value),count:Number(row.querySelector('.load-count').value),start:Number(row.querySelector('.load-start').value)}));
  const r=powerResult(loads,Number(powerForm.elements.reserve.value),Number(powerForm.elements.phase.value));
  result.innerHTML=`<span class="eyebrow">ПРЕДВАРИТЕЛЬНЫЙ ПОДБОР</span><div class="result-row"><span>Рабочая нагрузка</span><b>${r.running.toFixed(2)} кВт</b></div><div class="result-row"><span>При одновременном запуске</span><b>${r.surge.toFixed(2)} кВт</b></div><span class="big">${r.required.toFixed(2)} кВт</span><p>Требуется с выбранным запасом</p>${r.required===0?'<h2>Добавьте нагрузку</h2>':r.model?`<h2 style="margin-top:24px">SZG${r.model.id}</h2><p>${r.model.nominal} кВт номинально${Number(powerForm.elements.phase.value)===3?`, ориентир на одну фазу: ${(r.model.nominal/3).toFixed(2)} кВт`:''}</p><a class="button primary" href="/configurator/?model=${r.model.id}&phase=${powerForm.elements.phase.value}">Настроить эту модель</a>`:'<h2 style="margin-top:24px">Нужен индивидуальный подбор</h2><p>Нагрузка выходит за пределы моделей, представленных в калькуляторе. Подберём генератор большей мощности индивидуально.</p><a href="#contact" class="button primary">Обсудить нагрузку</a>'}<p>Окончательный подбор требует проверки пусковых токов, характера нагрузки и фазности.</p>`;
- fillLead(`Подбор мощности: рабочая нагрузка ${r.running.toFixed(2)} кВт, с запуском и запасом ${r.required.toFixed(2)} кВт. ${r.model?'Предварительная модель SZG'+r.model.id:'Нужен индивидуальный подбор'}.`);
  }
  initial.forEach(addRow);$('#addLoad').addEventListener('click',()=>{addRow();calc();});powerForm.addEventListener('input',calc);powerForm.addEventListener('change',calc);powerForm.addEventListener('submit',e=>e.preventDefault());calc();
 }
@@ -75,5 +66,4 @@ if(fuelForm){const f=fuelForm.elements;const params=new URLSearchParams(location
  fuelForm.addEventListener('input',calc);fuelForm.addEventListener('change',e=>{if(['model','body','fuel'].includes(e.target.name))presets(e.target.name==='fuel');calc();});fuelForm.addEventListener('submit',e=>e.preventDefault());presets();calc();
 }
 
-const dieselRequest=$('[data-diesel-request]');if(dieselRequest)fillLead(dieselRequest.dataset.dieselRequest);
 const dieselFilter=$('#dieselPower');dieselFilter?.addEventListener('change',()=>{let count=0;document.querySelectorAll('#dieselGrid .diesel-card').forEach(card=>{const p=Number(card.dataset.kva),v=dieselFilter.value;card.hidden=!(v==='all'||(v==='small'&&p<=6)||(v==='medium'&&p>6&&p<10)||(v==='large'&&p>=10));if(!card.hidden)count++;});$('#dieselCount').textContent=`Моделей: ${count}`;});
