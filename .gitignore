@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env*
+dist/
+qa/
+source-materials/
+*.xlsx
+.DS_Store

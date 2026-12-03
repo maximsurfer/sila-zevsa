@@ -1,0 +1,44 @@
+/* Original approved logo: the file and its 3:1 proportions are preserved. */
+.brand img{width:270px;height:auto;aspect-ratio:3/1;object-fit:contain;transform:none;filter:none}
+.site-header,.footer{background:#1b2b38}
+.header-inner{min-height:116px}
+.footer .brand img{max-width:270px}
+.hero-v2{position:relative;background:#102333;isolation:isolate;overflow:hidden}
+.hero-v2 .hero-landscape{position:absolute;inset:0;z-index:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 55%;pointer-events:none}
+.hero-v2:after{z-index:2;background:linear-gradient(90deg,rgba(6,20,33,.82) 0%,rgba(8,22,35,.57) 43%,rgba(8,22,35,.08) 78%),linear-gradient(0deg,rgba(8,22,35,.72),transparent 35%)}
+.hero-v2 .hero-content{position:relative;z-index:3;min-height:750px;padding-top:65px;padding-bottom:65px;grid-template-columns:1.05fr 1fr;gap:65px}
+.hero-v2 h1{font-size:clamp(2.8rem,4.35vw,5.15rem);text-shadow:0 3px 35px #07142080}
+.hero-v2 .hero-copy>p{color:#e1e8ee;font-size:1.05rem;max-width:510px}
+.hero-v2 .hero-copy>.eyebrow{color:#f8d878}
+.hero-v2 .hero-equipment{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:0;isolation:auto;padding:0}
+.hero-v2 .hero-model{position:static;align-items:flex-end;align-self:stretch;max-width:none;background:none;border:0;padding:0;margin:0 0 18px;text-shadow:0 2px 15px #061320}
+.hero-v2 .hero-model b{font-size:1.8rem}
+.hero-v2 .hero-model small{font-size:.9rem;color:#e6edf2}
+.hero-v2 .hero-model:before{display:none}
+.hero-v2 .hero-equipment>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;object-position:center;mask-image:none;border:1px solid #ffffff25;border-radius:3px;box-shadow:0 25px 65px #020c1860;transform:none;filter:none}
+.hero-v2 .hero-price{position:static;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 20px;margin-top:18px;background:#0c2134e8;border:1px solid #ffffff25;border-top:2px solid #ffc400;box-shadow:0 15px 45px #0002}
+.hero-v2 .hero-price span{font-size:.85rem;line-height:1.6;color:#e3e9ed;max-width:230px}
+.hero-v2 .hero-price strong{font-size:2.5rem;white-space:nowrap;letter-spacing:-.05em;color:#ffcf16}
+.hero-v2 .hero-price:hover{background:#142f44}
+.hero-v2 .hero-baseline{position:relative;z-index:3}
+.hero-weather{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero-dawn{position:absolute;inset:-10%;background:radial-gradient(ellipse at 91% 49%,#ffb9419c 0%,#f7c96d24 20%,transparent 43%),linear-gradient(135deg,transparent 50%,#ffe2ac12);mix-blend-mode:screen;animation:mountain-dawn 38s ease-in-out infinite alternate;will-change:opacity,transform}
+.hero-cloud{position:absolute;left:0;width:100%;height:280px;background-image:url('/assets/cloud-bank.svg');background-repeat:repeat-x;background-size:1400px 280px;filter:blur(2px);will-change:background-position;pointer-events:none}
+.hero-cloud-high{top:6%;opacity:.68;animation:cloud-flow-high 48s linear infinite;animation-delay:-13s}
+.hero-cloud-low{top:40%;height:310px;background-size:1700px 310px;opacity:.48;animation:cloud-flow-low 65s linear infinite;animation-delay:-27s}
+.hero-mist{position:absolute;bottom:-9%;left:-25%;width:150%;height:40%;background:radial-gradient(ellipse at 23% 80%,#b7c9db52 0%,transparent 35%),radial-gradient(ellipse at 75% 60%,#d7e1eb3b 0%,transparent 32%);filter:blur(24px);animation:valley-mist 34s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes mountain-dawn{from{opacity:.12;transform:translateY(70px)}to{opacity:.6;transform:translateY(-25px)}}
+@keyframes cloud-flow-high{from{background-position:0 0}to{background-position:-1400px 0}}
+@keyframes cloud-flow-low{from{background-position:-1700px 0}to{background-position:0 0}}
+@keyframes valley-mist{from{transform:translate3d(-7%,20px,0);opacity:.35}to{transform:translate3d(6%,-22px,0);opacity:.8}}
+.background-paused .hero-weather *{animation-play-state:paused}
+.motion-toggle{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.motion-toggle:focus-visible{position:relative;width:auto;height:auto;margin:0;padding:8px 12px;clip-path:none;white-space:normal;background:#112d42;color:#fff;border:1px solid #ffcb00;font-size:.85rem}
+@media(max-width:1200px){.brand img{width:230px}.hero-v2 .hero-content{gap:35px;min-height:680px}.hero-v2 h1{font-size:3.25rem}.hero-v2 .hero-price{padding:16px}.hero-v2 .hero-price strong{font-size:2.1rem}}
+@media(max-width:1000px){.hero-v2 .hero-content{gap:25px;min-height:630px}.hero-v2 h1{font-size:2.6rem}.hero-v2 .hero-model b{font-size:1.45rem}.hero-v2 .hero-model small{font-size:.8rem}.hero-v2 .hero-price{display:block}.hero-v2 .hero-price strong{display:block;margin-top:5px}.hero-v2 .hero-copy>p{font-size:1rem}}
+@media(max-width:700px){.brand img{width:205px}.header-inner{min-height:96px}.hero-v2 .hero-content{grid-template-columns:1fr;min-height:0;padding-top:42px;padding-bottom:35px;gap:35px}.hero-v2 .hero-landscape{object-position:65% center}.hero-v2:after{background:linear-gradient(180deg,#081d31b8 0%,#081d3166 38%,#081d3129 70%,#081d31bb 100%)}.hero-v2 h1{font-size:clamp(2rem,8.5vw,3.4rem)}.hero-v2 .hero-copy>p{font-size:1rem}.hero-v2 .hero-model{align-items:flex-start;margin-bottom:12px}.hero-v2 .hero-model b{font-size:1.4rem}.hero-v2 .hero-model small{font-size:.8rem}.hero-v2 .hero-price{display:flex;padding:14px;gap:12px}.hero-v2 .hero-price span{font-size:.75rem;max-width:170px}.hero-v2 .hero-price strong{font-size:1.8rem;margin:0}.hero-v2 .hero-equipment{max-width:520px;width:100%;margin-inline:auto}.hero-cloud{height:220px;filter:blur(1.5px);background-size:900px 220px}.hero-cloud-high{top:9%;animation-name:cloud-flow-mobile-high;animation-duration:36s}.hero-cloud-low{top:53%;height:250px;background-size:1100px 250px;animation-name:cloud-flow-mobile-low;animation-duration:48s}.hero-mist{height:30%}.hero-v2 .hero-baseline{font-size:.62rem;letter-spacing:.06em}.footer .brand img{width:240px}}
+@media(max-width:360px){.brand img{width:180px}.hero-v2 .hero-price{display:block}.hero-v2 .hero-price strong{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.hero-weather *{animation:none!important;will-change:auto}.hero-dawn{opacity:.3;transform:none}.hero-cloud-high{opacity:.3}.hero-cloud-low{opacity:.25}.hero-mist{opacity:.35}}
+
+@keyframes cloud-flow-mobile-high{from{background-position:0 0}to{background-position:-900px 0}}
+@keyframes cloud-flow-mobile-low{from{background-position:-1100px 0}to{background-position:0 0}}

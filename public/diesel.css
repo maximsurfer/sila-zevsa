@@ -1,0 +1,42 @@
+.catalog-categories{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.catalog-categories a{border:1px solid #b5c3ce;padding:12px 20px;font-size:1rem}
+.catalog-categories a:hover{background:#ffcf32;color:#142737;border-color:#ffcf32}
+.diesel-listing{scroll-margin-top:130px}
+.diesel-card-heading{background:#162b3c;color:#fff;padding:30px;border-top:4px solid #ffcf32}
+.diesel-card-heading .eyebrow{color:#ffcf32;font-size:.875rem}
+.diesel-card-heading h3{font-size:clamp(1.35rem,2vw,1.8rem);letter-spacing:-.03em;overflow-wrap:anywhere;margin-top:16px}
+.diesel-rating{display:flex;align-items:center;gap:18px;margin-top:25px}
+.diesel-rating strong{font-size:4rem;line-height:1;font-weight:700;color:#ffcf32}
+.diesel-rating span{font-size:.875rem;line-height:1.55;color:#d0dce5}
+.diesel-card-specs{margin:20px 0}.diesel-card-specs>div{display:flex;justify-content:space-between;gap:15px;margin-top:10px;font-size:1rem}
+.diesel-card-specs dt{color:#607381}.diesel-card-specs dd{margin:0;text-align:right;font-weight:650}
+.diesel-price{padding:18px 0;border-top:1px solid #d5dde3;display:flex;flex-direction:column;gap:5px}
+.diesel-price small{font-size:.875rem;color:#607381}.diesel-price strong{font-size:1.9rem;color:#193348}
+.diesel-catalog-note{max-width:1000px;margin-top:30px}
+.diesel-detail{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.diesel-overview{padding:40px;background:#142b3c;color:#fff;border-top:4px solid #ffcf32}
+.diesel-overview .eyebrow{color:#ffcf32}.diesel-overview h2{font-size:2rem;margin-top:32px;overflow-wrap:anywhere}
+.diesel-overview p{color:#c6d5e0}.diesel-overview .feature-lines{margin-top:30px}
+.diesel-large-rating{display:flex;align-items:center;gap:22px;margin-top:45px}
+.diesel-large-rating strong{font-size:clamp(4rem,8vw,7.5rem);color:#ffcf32;line-height:1}
+.diesel-large-rating span{font-size:1rem;line-height:1.5;color:#d1dce5}
+.diesel-offer{padding:20px 0}.diesel-offer h2{font-size:2.5rem;margin-top:18px}.diesel-offer p{margin-block:20px}
+.diesel-detail-price{font-size:2.8rem;font-weight:750;color:#18384e;margin-block:30px}
+.diesel-spec-columns{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:30px}
+.diesel-spec-columns dl{margin:0}.diesel-spec-columns dl>div{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:17px 0;border-bottom:1px solid #d2dce4;font-size:1rem}
+.diesel-spec-columns dt{color:#5c7180}.diesel-spec-columns dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:900px){.diesel-detail{gap:30px}.diesel-spec-columns{grid-template-columns:1fr;gap:0}.diesel-offer h2{font-size:2rem}.diesel-large-rating{gap:15px}}
+@media(max-width:650px){.catalog-categories a{padding:10px 14px}.diesel-detail{grid-template-columns:1fr}.diesel-overview{padding:25px}.diesel-large-rating{margin-top:25px}.diesel-offer{padding:0}.diesel-card-heading{padding:25px}.diesel-card-heading h3{font-size:1.6rem}.diesel-spec-columns dl>div{grid-template-columns:1fr;gap:7px}.diesel-detail-price{font-size:2.4rem}.diesel-technical h2{font-size:1.9rem;overflow-wrap:anywhere}}
+
+/* Shared mountain setting across the catalog. Diesel photos await reattached originals. */
+.product-visual{background:#dce7ee url('/assets/mountain-dawn-v2.png') center/cover}
+.product-visual img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.diesel-card-heading,.diesel-overview{background:linear-gradient(90deg,rgba(10,30,47,.80),rgba(10,30,47,.40)),url('/assets/mountain-dawn-v2.png') center/cover}
+
+.diesel-photo{display:block;background:#d6e1e9}.diesel-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.diesel-card-heading{background:#edf3f7;color:#142c3d;padding:22px;border-top:0}.diesel-card-heading .eyebrow{color:#526a7c}.diesel-rating{margin-top:15px}.diesel-rating strong{font-size:2.5rem;color:#173b53}.diesel-rating span{color:#526a7c}
+.diesel-overview{padding:0 0 25px;background:#eef3f6;color:#153045}.diesel-detail-photo{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:25px}.diesel-overview>.eyebrow,.diesel-overview>h2,.diesel-overview>p,.diesel-overview>.feature-lines,.diesel-overview>.diesel-large-rating{margin-left:25px;margin-right:25px}.diesel-overview .eyebrow,.diesel-large-rating strong{color:#183d53}.diesel-overview p,.diesel-large-rating span{color:#536f81}.diesel-large-rating{margin-top:20px}.diesel-large-rating strong{font-size:4rem}
+.diesel-open-preview{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.diesel-open-preview img{width:100%;aspect-ratio:3/2;object-fit:cover}.diesel-open-preview .button{margin-top:25px}
+@media(max-width:700px){.diesel-open-preview{grid-template-columns:1fr;gap:25px}.diesel-overview{padding:0 0 22px}.diesel-card-heading{padding:20px}}
+
+.hybrid-open-thumb{display:flex;align-items:center;gap:18px;background:#eef3f6;border-top:1px solid #d5dfe6}.hybrid-open-thumb img{width:42%;aspect-ratio:3/2;object-fit:cover}.hybrid-open-thumb span{font-size:.875rem;font-weight:650;padding-right:15px}.hybrid-open-thumb:hover span{text-decoration:underline}
