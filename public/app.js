@@ -28,7 +28,7 @@ if(configForm){
   const silent=form.body.value!=='open',weatherproof=form.body.value==='weatherproof';form.ip.value=silent?(weatherproof?'IP54':'IP32'):'open';$('#silentOptions').hidden=!silent;for(const key of ['ip','heat','color'])form[key].disabled=!silent;
   current={model:form.model.value,body:form.body.value,phase:Number(form.phase.value),ats:form.ats.checked,ip:silent?form.ip.value:'open',heat:silent&&form.heat.checked,color:form.color.value};
   const m=models.find(m=>m.id===current.model),key=`${current.model}:${silent?'silent':'open'}:${current.phase}:${+current.ats}:${current.ip}:${+current.heat}`;
-  current.price=priceData?.variants[key];current.mark=marking(current);current.priceSource=key===baseConfigurationKey?'Согласованная цена базовой комплектации':'Стоимость выбранной комплектации';$('#configPriceSource').textContent=current.priceSource;
+  current.price=priceData?.variants[key];current.mark=marking(current);current.priceSource=key===baseConfigurationKey?'Цена базовой комплектации':'Стоимость выбранной комплектации';$('#configPriceSource').textContent=current.priceSource;
   current.summary=`${m.power} кВт максимум / ${m.nominal} кВт номинально; ${weatherproof?'влагозащитный кожух':silent?'шумозащитный кожух':'открытая рама'}; ${current.phase===3?'220+380 В, 3 фазы':'220 В, 1 фаза'}; ${current.ats?'с АВР':'без АВР'}${silent?`; ${current.ip}; ${current.heat?'с подогревом':'без подогрева'}; ${current.color==='light'?'светлое':'тёмное'} оформление`:''}`;
   $('#configMark').textContent=current.mark;$('#configSummary').textContent=current.summary;$('#configPrice').textContent=current.price?money(current.price):'Прайс недоступен';
   $('#saveConfig').disabled=!current.price;
