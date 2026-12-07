@@ -19,6 +19,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ENABLE_INDEXING: '1'
+      PUBLIC_SITE_URL: 'https://silazevsa.ru'
 
     steps:
       - name: Checkout repository
@@ -31,9 +34,6 @@ jobs:
 
       - name: Build website
         run: npm run build
-        env:
-          ENABLE_INDEXING: '1'
-          PUBLIC_SITE_URL: 'https://silazevsa.ru'
 
       - name: Run tests
         run: npm test
