@@ -43,3 +43,6 @@ body{background:var(--passport-paper);color:var(--passport-ink)}
 
 /* Embedded Bitrix24 CRM form. */
 .contact-section>div{min-width:0}.bitrix-form-container{min-width:0;width:100%;align-self:start}
+
+/* Direct links to the brand bots, alongside the request form. */
+.contact-messengers{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.contact-section .messenger-prompt{margin-top:24px}.messenger-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 18px;border:2px solid transparent;border-radius:8px;color:#fff;text-decoration:none;font-size:.95rem;font-weight:700;line-height:1.35}.messenger-button svg{width:24px;height:24px;flex-shrink:0}.messenger-telegram{background:#087dac}.messenger-max{background:#5940c6}.messenger-button:hover{filter:brightness(.9)}.messenger-button:focus-visible{outline:3px solid #ffcf24;outline-offset:4px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:700px){.contact-messengers{flex-direction:column;align-items:stretch}.messenger-button{width:100%;box-sizing:border-box}}
