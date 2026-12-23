@@ -55,5 +55,5 @@ test('open hybrid imagery is available in every hybrid card, model page and gall
 test('every gallery thumbnail and enlarged link uses a mountain background image',async()=>{
  const html=await fs.readFile(new URL('../dist/gallery/index.html',import.meta.url),'utf8');
  const items=[...html.matchAll(/class="gallery-item" href="([^"]+)"/g)];
- assert.equal(items.length,10);for(const [,url]of items)assert.ok(url.includes('mountains-v1.png'),url);
+ assert.equal(items.length,15);for(const [,url]of items)assert.ok(url.includes('mountains-v1.png'),url);
 });
