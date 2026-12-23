@@ -18,33 +18,34 @@ if(galleryDialog){
 }
 const configForm=$('#configForm');
 if(configForm){
- let priceData=null;
+ let priceData=null,openPriceData=null;
  const form=configForm.elements,params=new URLSearchParams(location.search);
  for(const key of ['model','body','phase','color'])if(params.has(key)&&[...form[key].options].some(o=>o.value===params.get(key)))form[key].value=params.get(key);
- for(const key of ['ats','heat'])if(params.has(key))form[key].checked=params.get(key)==='1';
+ for(const key of ['ats','heat','electric'])if(params.has(key))form[key].checked=params.get(key)==='1';
  if(form.body.value!=='open'&&['IP53','IP54'].includes(params.get('ip')))form.body.value='weatherproof';
  let current,view='01_front_gas';
  function update(){
-  const silent=form.body.value!=='open',weatherproof=form.body.value==='weatherproof';form.ip.value=silent?(weatherproof?'IP54':'IP32'):'open';$('#silentOptions').hidden=!silent;for(const key of ['ip','heat','color'])form[key].disabled=!silent;
-  current={model:form.model.value,body:form.body.value,phase:Number(form.phase.value),ats:form.ats.checked,ip:silent?form.ip.value:'open',heat:silent&&form.heat.checked,color:form.color.value};
+  const silent=form.body.value!=='open',weatherproof=form.body.value==='weatherproof';$('#electricOption').hidden=silent;form.electric.disabled=silent;if(!silent&&form.ats.checked)form.electric.checked=true;form.ip.value=silent?(weatherproof?'IP54':'IP32'):'open';$('#silentOptions').hidden=!silent;for(const key of ['ip','heat','color'])form[key].disabled=!silent;
+  current={electric:!silent&&form.electric.checked,model:form.model.value,body:form.body.value,phase:Number(form.phase.value),ats:form.ats.checked,ip:silent?form.ip.value:'open',heat:silent&&form.heat.checked,color:form.color.value};
   const m=models.find(m=>m.id===current.model),key=`${current.model}:${silent?'silent':'open'}:${current.phase}:${+current.ats}:${current.ip}:${+current.heat}`;
-  current.price=priceData?.variants[key];current.mark=marking(current);current.priceSource=key===baseConfigurationKey?'Цена базовой комплектации':'Стоимость выбранной комплектации';$('#configPriceSource').textContent=current.priceSource;
-  current.summary=`${m.power} кВт максимум / ${m.nominal} кВт номинально; ${weatherproof?'влагозащитный кожух':silent?'шумозащитный кожух':'открытая рама'}; ${current.phase===3?'220+380 В, 3 фазы':'220 В, 1 фаза'}; ${current.ats?'с АВР':'без АВР'}${silent?`; ${current.ip}; ${current.heat?'с подогревом':'без подогрева'}; ${current.color==='light'?'светлое':'тёмное'} оформление`:''}`;
+  current.price=silent?priceData?.variants[key]:openPriceData?.variants[`${current.model}:${current.phase}:${+current.ats}:${+current.electric}`];current.mark=marking(current);current.priceSource=key===baseConfigurationKey?'Цена базовой комплектации':'Стоимость выбранной комплектации';$('#configPriceSource').textContent=current.priceSource;
+  current.summary=`${m.power} кВт максимум / ${m.nominal} кВт номинально; ${weatherproof?'влагозащитный кожух':silent?'шумозащитный кожух':'открытая рама'}; ${current.phase===3?'220+380 В, 3 фазы':'220 В, 1 фаза'}; ${current.ats?'с АВР':'без АВР'}${!silent?`; ${current.electric?'электрозапуск':'ручной запуск'}`:''}${silent?`; ${current.ip}; ${current.heat?'с подогревом':'без подогрева'}; ${current.color==='light'?'светлое':'тёмное'} оформление`:''}`;
   $('#configMark').textContent=current.mark;$('#configSummary').textContent=current.summary;$('#configPrice').textContent=current.price?money(current.price):'Прайс недоступен';
   $('#saveConfig').disabled=!current.price;
   const image=$('#configImage');image.hidden=false;document.querySelector('.view-buttons').hidden=!silent;
   if(!silent){image.src='/assets/hybrid-open-mountains-v1.png';image.alt='СИЛА ЗЕВСА, гибридная серия в открытой раме на горном фоне';}
   if(silent){image.src=`/assets/${current.color}-${view}.png`;image.alt=`СИЛА ЗЕВСА, ${current.color==='light'?'светлое':'тёмное'} оформление, ${view}`;}
   $('#imageNote').textContent=silent?'Оригинальные изображения показывают оформление серии, а не отдельную фотографию каждой мощности.':'Открытая рама: визуализация фирменного оформления гибридной серии. Параметры определяются выбранной моделью.';
-  const url=new URL(location.href);for(const [k,v]of Object.entries(current))if(['model','body','phase','ats','ip','heat','color'].includes(k))url.searchParams.set(k,typeof v==='boolean'?String(+v):v);history.replaceState(null,'',url);
+  const url=new URL(location.href);for(const [k,v]of Object.entries(current))if(['model','body','phase','ats','ip','heat','color','electric'].includes(k))url.searchParams.set(k,typeof v==='boolean'?String(+v):v);history.replaceState(null,'',url);
   const configUrl=new URL(url.pathname,url.origin);
-  for(const k of ['model','body','phase','ats','ip','heat','color'])configUrl.searchParams.set(k,url.searchParams.get(k));
+  for(const k of ['model','body','phase','ats','ip','heat','color','electric'])configUrl.searchParams.set(k,url.searchParams.get(k));
   window.bitrixLeadContext?.set(configUrl.href);
  }
- configForm.addEventListener('submit',e=>e.preventDefault());configForm.addEventListener('change',update);
+ configForm.addEventListener('submit',e=>e.preventDefault());configForm.addEventListener('change',event=>{if(event.target===form.electric&&!form.electric.checked)form.ats.checked=false;update();});
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update();}));
  $('#saveConfig').addEventListener('click',()=>download(`${current.mark.replace('/','-')}.txt`,`СИЛА ЗЕВСА\n${current.mark}\n${current.summary}\nЦена: ${money(current.price)}\n${current.priceSource}.\nМонтаж и доставка до объекта отдельно. Наличие и итоговое предложение подтверждает менеджер.\n${location.href}`));
  $('#shareConfig').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('#configStatus').textContent='Ссылка скопирована.';}catch{$('#configStatus').textContent='Скопируйте ссылку из адресной строки браузера.';}});update();
+ fetch('/open-prices.json').then(r=>{if(!r.ok)throw Error('Нет прайса');return r.json();}).then(data=>{openPriceData=data;update();}).catch(()=>{});
  fetch('/pricing.json').then(r=>{if(!r.ok)throw Error('Нет прайса');return r.json();}).then(data=>{priceData=data;update();}).catch(()=>{});
 }
 const powerForm=$('#powerForm');
