@@ -6,6 +6,11 @@ export const rangeSummary=`<div class="spec-strip wrap range-summary"><div><stro
 export const generatorRange=`<section class="section wrap generator-range"><div class="section-heading"><div><span class="eyebrow">ЭНЕРГИЯ ПОД ВАШУ ЗАДАЧУ</span><h2>Выберите свою СИЛУ.</h2></div><p>Генераторы мощностью от 5,5 до 200 кВт для дома, бизнеса и инженерных объектов.</p></div><div class="generator-types"><article><span class="eyebrow">КОМПАКТНЫЙ РЕЗЕРВ</span><h3>Инверторные гибридные</h3><p>Бензин и СУГ. От 2 до 5 кВт номинально, инверторное регулирование напряжения.</p><a class="underlined" href="/catalog/inverter/">Выбрать инверторный генератор</a></article><article><span class="eyebrow">НЕСКОЛЬКО ВИДОВ ТОПЛИВА</span><h3>Гибридные</h3><p>Многотопливные установки для работы на природном газе, СУГ и бензине — в зависимости от комплектации.</p><a class="underlined" href="/catalog/#hybrid-models">Выбрать генератор</a></article><article><span class="eyebrow">РЕЗЕРВ И МОБИЛЬНОСТЬ</span><h3>Бензиновые</h3><p>Резервное и автономное электроснабжение для частных объектов, мастерских и строительных задач.</p><a class="underlined" href="/contacts/?generator=petrol#contact">Подобрать бензиновый генератор</a></article><article><span class="eyebrow">МОЩНОСТЬ ДЛЯ ОБЪЕКТА</span><h3>Дизельные</h3><p>Подбор оборудования для бизнеса и инфраструктуры по мощности, нагрузкам и режиму эксплуатации.</p><a class="underlined" href="/catalog/diesel/">Выбрать дизельный генератор</a></article></div><div class="execution-summary"><span>Открытая рама</span><span>Шумозащитный кожух IP32</span><span>Влагозащитный кожух IP54</span></div></section>`;
 
 const photos=[
+ ['szg-gpd2500i-mountains-v1.png','Инверторный SZG-GPD2500i. Жёлтое оформление'],
+ ['szg-gpd3000i-mountains-v1.png','Инверторный SZG-GPD3000i. Белое оформление'],
+ ['szg-gpd3500i-mountains-v1.png','Инверторный SZG-GPD3500i. Синее оформление'],
+ ['szg-gpd4500i-mountains-v1.png','Инверторный SZG-GPD4500i. Красное оформление'],
+ ['szg-gpd6500i-mountains-v1.png','Инверторный SZG-GPD6500i. Графитовое оформление'],
  ['hybrid-open-mountains-v1.png','Гибридная серия SZG. Открытая рама'],
  ['diesel-small-mountains-v1.png','Дизельная серия 3–8 кВт. Исполнение в кожухе'],
  ['diesel-open-mountains-v1.png','Дизельная серия 3–8 кВт. Открытая рама'],
