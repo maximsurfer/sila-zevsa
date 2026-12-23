@@ -35,3 +35,6 @@
 
 .system-hero .hero-copy{min-width:0}.system-hero h1{overflow-wrap:break-word;hyphens:manual}
 @media(max-width:700px){.system-hero .hero-content{grid-template-columns:minmax(0,1fr)}.system-hero .messenger-button{flex:none}.system-hero .hero-copy>.eyebrow{overflow-wrap:break-word}}
+
+.system-hero-film{align-self:start;margin-top:12px}.system-hero-film .system-player{width:100%}.system-hero-film .system-hero-film-title{color:#fff;font-size:1rem;font-weight:700;margin-top:18px}.system-hero-film .system-caption{color:#d0dbe4;margin-top:10px}.system-hero-film .underlined{color:#ffdc76;font-size:.82rem;margin-top:14px}.system-house-request>h2{margin-bottom:35px}
+@media(max-width:700px){.system-hero-film{margin-top:0}}

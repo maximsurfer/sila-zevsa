@@ -15,6 +15,16 @@ test('system pages retain one CRM form, real messenger destinations and lazy nat
   assert.match(html,/ИБП/);assert.match(html,/согласования/);assert.match(html,/обслуживание/);
   assert.doesNotMatch(html,/₽/);
  }
+ const home=await read('dist/index.html');
+ const landing=await read('dist/rezervnoe-elektrosnabzhenie/index.html');
+ assert.equal((home.match(/<video\b/g)||[]).length,1);
+ assert.ok(home.indexOf('<video')<home.indexOf('id="automatic"'));
+ assert.match(home,/data-film-mode="full"/);assert.match(home,/src="\/media\/film\/index.m3u8"/);
+ assert.doesNotMatch(home,/data-system-film=|system-video-choices|src="\/assets\/dark-01_front_gas.png"/);
+ for(const html of [home,landing])assert.doesNotMatch(html,/10 кВт и мощнее|Начинаем с 10 кВт/);
+ assert.match(home,/class="section wrap system-audience"/);
+ assert.doesNotMatch(landing,/class="section wrap system-audience"/);
+ assert.match(landing,/Получите расчёт системы для дома/);
  const manifest=JSON.parse(await read('public/media/manifest.json'));
  assert.equal(manifest.length,11);
  for(const m of manifest){
