@@ -1,0 +1,103 @@
+[
+  {
+    "file": "SZG-R7-Film.mp4",
+    "bytes": 575597512,
+    "duration": 372.23,
+    "width": 1280,
+    "height": 720,
+    "url": "/media/film/index.m3u8",
+    "webBytes": 26321248,
+    "stream": true
+  },
+  {
+    "file": "SZG-R7-120s.mp4",
+    "bytes": 145865174,
+    "duration": 120.0,
+    "width": 1280,
+    "height": 720,
+    "url": "/media/120s/index.m3u8",
+    "webBytes": 8552514,
+    "stream": true
+  },
+  {
+    "file": "SZG-R7-60s.mp4",
+    "bytes": 72285025,
+    "duration": 60.0,
+    "width": 1280,
+    "height": 720,
+    "url": "/media/szg-r7-60s.mp4",
+    "webBytes": 4126136
+  },
+  {
+    "file": "SZG-R7-30s.mp4",
+    "bytes": 34456604,
+    "duration": 30.0,
+    "width": 1280,
+    "height": 720,
+    "url": "/media/szg-r7-30s.mp4",
+    "webBytes": 1822054
+  },
+  {
+    "file": "SZG-R7-15s.mp4",
+    "bytes": 16504544,
+    "duration": 15.0,
+    "width": 1280,
+    "height": 720,
+    "url": "/media/szg-r7-15s.mp4",
+    "webBytes": 1148640
+  },
+  {
+    "file": "SZG-R7-Cat.mp4",
+    "bytes": 20963443,
+    "duration": 17.0,
+    "width": 1280,
+    "height": 720,
+    "url": "/media/szg-r7-cat.mp4",
+    "webBytes": 1339585
+  },
+  {
+    "file": "SZG-R7-SMS.mp4",
+    "bytes": 23286158,
+    "duration": 20.0,
+    "width": 1280,
+    "height": 720,
+    "url": "/media/szg-r7-sms.mp4",
+    "webBytes": 1454825
+  },
+  {
+    "file": "SZG-R7-Snow.mp4",
+    "bytes": 34072095,
+    "duration": 15.0,
+    "width": 1280,
+    "height": 720,
+    "url": "/media/szg-r7-snow.mp4",
+    "webBytes": 1055927
+  },
+  {
+    "file": "SZG-R7-15s-720x1280.mp4",
+    "bytes": 16595301,
+    "duration": 15.0,
+    "width": 720,
+    "height": 1280,
+    "url": "/media/szg-r7-15s-720x1280.mp4",
+    "webBytes": 1137192
+  },
+  {
+    "file": "SZG-R7-15s-800x1000.mp4",
+    "bytes": 17302343,
+    "duration": 15.0,
+    "width": 800,
+    "height": 1000,
+    "url": "/media/szg-r7-15s-800x1000.mp4",
+    "webBytes": 1507159
+  },
+  {
+    "file": "SZG-R7-15s-720x720.mp4",
+    "bytes": 17271939,
+    "duration": 15.0,
+    "width": 720,
+    "height": 720,
+    "url": "/media/szg-r7-15s-720x720.mp4",
+    "webBytes": 1216515
+  }
+]
