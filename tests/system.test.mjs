@@ -21,7 +21,12 @@ test('system pages retain one CRM form, real messenger destinations and lazy nat
  assert.ok(home.indexOf('<video')<home.indexOf('id="automatic"'));
  assert.match(home,/data-film-mode="full"/);assert.match(home,/src="\/media\/film\/index.m3u8"/);
  assert.doesNotMatch(home,/data-system-film=|system-video-choices|src="\/assets\/dark-01_front_gas.png"/);
- for(const html of [home,landing])assert.doesNotMatch(html,/10 кВт и мощнее|Начинаем с 10 кВт/);
+ for(const html of [home,landing]){
+  assert.doesNotMatch(html,/10 кВт и мощнее|Начинаем с 10 кВт|data-system-film=|system-video-choices/);
+  assert.equal((html.match(/<video\b/g)||[]).length,1);
+  assert.ok(html.indexOf('<video')<html.indexOf('id="automatic"'));
+  assert.match(html,/data-film-mode="full"/);
+ }
  assert.match(home,/class="section wrap system-audience"/);
  assert.doesNotMatch(landing,/class="section wrap system-audience"/);
  assert.match(landing,/Получите расчёт системы для дома/);
