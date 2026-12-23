@@ -17,7 +17,7 @@ test('December retail prices and true inverter ratings match approved source row
 test('new categories expose each model, approved i marking and working inquiry destinations',async()=>{
  const catalog=await read('/catalog/');
  assert.equal((catalog.match(/class="product-card inverter-card"/g)||[]).length,5);
- for(const m of inverters){const html=await read(inverterPath(m));assert.ok(html.includes('SZG-GPD'+m.id+'i'));assert.ok(html.includes('230 В'));assert.ok(html.includes('THD &lt; 3%'));assert.ok(html.includes('возможность'.replace('в','В')+' подключения автоматического резерва'));assert.doesNotMatch(html,/CNY|юан|HRM|Курс|наценка/);}
+ for(const m of inverters){const html=await read(inverterPath(m));assert.ok(html.includes('SZG-GPD'+m.id+'i'));assert.ok(html.includes('230 В'));assert.ok(html.includes(`/assets/szg-gpd${m.id}i-mountains-v1.png`));assert.ok(html.includes('THD &lt; 3%'));assert.ok(html.includes('возможность'.replace('в','В')+' подключения автоматического резерва'));assert.doesNotMatch(html,/CNY|юан|HRM|Курс|наценка/);}
  for(const m of openModels){const html=await read(openPath(m));assert.match(html,/ручной запуск, без АВР/);if(m.id==='3500')assert.doesNotMatch(html,/3 фазы 220/);}
  const config=await read('/configurator/');assert.match(config,/name="electric"/);
 });
